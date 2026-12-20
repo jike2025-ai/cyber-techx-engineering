@@ -175,6 +175,7 @@
       if (p.get('type') === 'quote') { const r = form.querySelector('input[name=requestType][value=quote]'); if (r) r.checked = true; }
       if (p.get('product')) { form.elements.product.value = p.get('product').slice(0, 120); if (!form.elements.description.value) form.elements.description.value = `I would like a price and availability for: ${p.get('product').slice(0, 120)}.`; }
       if (p.get('method')) { const o = Array.from(form.elements.method.options).find((x) => x.value.toLowerCase() === p.get('method').toLowerCase()); if (o) form.elements.method.value = o.value; }
+      if (p.get('product') || p.get('method')) form.querySelector('.form-more')?.setAttribute('open', '');
     }
     form.addEventListener('input', (e) => { if (e.target.getAttribute && e.target.getAttribute('aria-invalid') === 'true') setError(e.target, ''); });
     form.addEventListener('submit', async (e) => {
@@ -182,6 +183,7 @@
       status.hidden = true; fallback.hidden = true; summary.hidden = true;
       const errors = validate(form);
       if (errors.length) {
+        errors.forEach((x) => x.el.closest('details')?.setAttribute('open', ''));
         summary.innerHTML = `<strong>Please fix ${errors.length === 1 ? 'this' : 'these ' + errors.length} before sending:</strong><ul>${errors.map((x, i) => `<li><a href="#${x.el.id}" data-err="${i}"></a></li>`).join('')}</ul>`;
         errors.forEach((x, i) => { const a = summary.querySelector(`[data-err="${i}"]`); a.textContent = x.msg; a.addEventListener('click', (ev) => { ev.preventDefault(); x.el.focus(); }); });
         summary.hidden = false; summary.focus(); return;

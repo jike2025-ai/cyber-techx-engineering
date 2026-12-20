@@ -1,6 +1,6 @@
 /* Cyber_Techx Engineering — motion & interaction layer (progressive enhancement).
    Network-grid background with data packets, cursor glow, card tilt/spotlight, magnetic buttons,
-   click ripple + spark bursts, text "decrypt" on eyebrows, scroll progress. No dependencies. */
+   click ripple + spark bursts, scroll progress. No dependencies. */
 (function () {
   'use strict';
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -171,28 +171,8 @@
   var seen = new Set();
   $('.reveal').forEach(function (el) {
     var p = el.parentElement; if (!p || seen.has(p)) return; seen.add(p);
-    $(':scope > .reveal', p).forEach(function (c, i) { c.style.setProperty('--d', Math.min(i, 8) * 70 + 'ms'); });
+    $(':scope > .reveal', p).forEach(function (c, i) { c.style.setProperty('--d', Math.min(i, 4) * 35 + 'ms'); });
   });
-
-  /* ---------- "decrypt" effect on eyebrow labels as they scroll in ---------- */
-  var GL = '01<>/\\[]{}#$%&*+=?', labels = $('.eyebrow');
-  function scramble(el) {
-    var txt = el.getAttribute('data-orig') || el.textContent; el.setAttribute('data-orig', txt);
-    var n = 0, steps = 16;
-    var iv = setInterval(function () {
-      n++;
-      var out = '';
-      for (var i = 0; i < txt.length; i++) out += (txt[i] === ' ' || i < (n / steps) * txt.length) ? txt[i] : GL[(Math.random() * GL.length) | 0];
-      el.textContent = out;
-      if (n >= steps) { clearInterval(iv); el.textContent = txt; }
-    }, 36);
-  }
-  if ('IntersectionObserver' in window && labels.length) {
-    var lio = new IntersectionObserver(function (es) {
-      es.forEach(function (en) { if (en.isIntersecting) { lio.unobserve(en.target); scramble(en.target); } });
-    }, { threshold: .6 });
-    labels.forEach(function (l) { lio.observe(l); });
-  }
 
   /* ---------- count-up numbers (final value is already in the HTML) ---------- */
   var counters = $('[data-count]');

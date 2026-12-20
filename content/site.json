@@ -67,7 +67,7 @@
   },
   "flags": {
     "showPolicyDraftNotice": true,
-    "showProjectPlaceholders": true
+    "showProjectPlaceholders": false
   },
   "nav": {
     "solutions": [

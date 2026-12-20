@@ -21,33 +21,18 @@
 
   /* ---------- load-in sequence for the hero ---------- */
   .fx-on .hero .eyebrow, .fx-on .hero h1 .h1-line, .fx-on .hero .lead, .fx-on .hero .btn-row, .fx-on .hero .trust-line, .fx-on .hero-visual,
-  .fx-on .page-hero-copy > * , .fx-on .page-hero-media { animation: fx-rise .8s cubic-bezier(.2,.8,.2,1) both; }
-  .fx-on .hero .eyebrow { animation-delay: .05s; }
-  .fx-on .hero h1 .h1-line:nth-child(1) { animation-delay: .15s; }
-  .fx-on .hero h1 .h1-line:nth-child(2) { animation-delay: .3s; }
-  .fx-on .hero h1 .h1-line:nth-child(3) { animation-delay: .45s; }
-  .fx-on .hero .lead { animation-delay: .6s; }
-  .fx-on .hero .btn-row { animation-delay: .75s; }
-  .fx-on .hero .trust-line { animation-delay: .9s; }
-  .fx-on .hero-visual { animation-name: fx-rise-scale; animation-delay: .35s; animation-duration: 1s; }
-  .fx-on .page-hero-copy > :nth-child(2) { animation-delay: .1s; } .fx-on .page-hero-copy > :nth-child(3) { animation-delay: .2s; } .fx-on .page-hero-copy > :nth-child(n+4) { animation-delay: .3s; }
-  @keyframes fx-rise { from { opacity: 0; transform: translateY(26px); filter: blur(6px); } }
-  @keyframes fx-rise-scale { from { opacity: 0; transform: translateY(30px) scale(.94); filter: blur(8px); } }
+  .fx-on .page-hero-copy > * , .fx-on .page-hero-media { animation: fx-rise .35s ease-out both; }
+  /* Headings and calls to action are readable immediately: no staged delays or blur. */
+  .fx-on .hero-visual { animation-name: fx-rise-scale; animation-duration: .45s; }
+  @keyframes fx-rise { from { opacity: 0; transform: translateY(8px); } }
+  @keyframes fx-rise-scale { from { opacity: 0; transform: translateY(10px) scale(.99); } }
 
   /* animated gradient text + glitch on hover */
   .grad { background-size: 220% 100%; animation: fx-sheen 6s ease-in-out infinite alternate; }
   @keyframes fx-sheen { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
-  .fx-on .hero h1:hover { animation: fx-glitch .45s steps(2, end) 1; }
-  @keyframes fx-glitch {
-    0% { text-shadow: 2px 0 var(--cyan), -2px 0 var(--purple); transform: translateX(0); }
-    25% { text-shadow: -3px 0 var(--cyan), 3px 0 var(--purple); transform: translateX(-2px); }
-    50% { text-shadow: 3px 1px var(--cyan), -3px -1px var(--purple); transform: translateX(2px); }
-    75% { text-shadow: -2px 0 var(--cyan), 2px 0 var(--purple); transform: translateX(-1px); }
-    100% { text-shadow: none; transform: none; }
-  }
 
   /* ---------- scroll reveal (stagger) ---------- */
-  .js .reveal { transition: opacity .7s ease var(--d, 0ms), transform .8s cubic-bezier(.2,.8,.2,1) var(--d, 0ms), filter .7s ease var(--d, 0ms), border-color .25s, box-shadow .25s; filter: blur(4px); transform: translateY(26px) scale(.985); }
+  .js .reveal { transition: opacity .45s ease var(--d, 0ms), transform .45s ease-out var(--d, 0ms), border-color .25s, box-shadow .25s; transform: translateY(12px); }
   .js .reveal.in { filter: none; transform: none; }
   .fx-on main h2::after { content: ""; display: block; height: 3px; width: 56px; margin-top: .5em; border-radius: 3px; background: var(--grad); transform-origin: 0 50%; animation: fx-bar 1.1s cubic-bezier(.2,.8,.2,1) both; }
   .center-text h2::after, .cta-band h2::after { margin-inline: auto; }

@@ -180,15 +180,16 @@ function footer() {
 <li>${icon('mail')}<a href="mailto:${esc(c.email)}">${esc(c.email)}</a></li>
 <li>${icon('pin')}<span>${esc(c.addressLine)}</span></li></ul></div>
 </div>
-<div class="container footer-bottom"><p>© <span data-year>${ctx.year}</span> ${esc(site.name)}. All rights reserved.</p><p>${esc(site.tagline)}</p></div></footer>`;
+<div class="container footer-bottom"><p>©&nbsp;<span data-year>${ctx.year}</span>&nbsp;${esc(site.name)}. All rights reserved.</p><p>${esc(site.tagline)}</p></div></footer>`;
 }
 
 function floating() {
   const { site } = ctx;
   const a = site.assistant;
+  // One floating chat route only: the guided enquiry assistant when enabled,
+  // otherwise a direct WhatsApp link. WhatsApp remains available in page content.
   return `<div class="floating">
-<a class="fab fab-wa" href="${esc(waLink(site))}" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp, opens in a new tab">${icon('whatsapp')}</a>
-${a.enabled ? `<button class="fab fab-chat" type="button" data-assistant-open aria-haspopup="dialog" aria-controls="assistant">${icon('chat')}<span>${esc(a.launcherLabel)}</span></button>` : ''}
+${a.enabled ? `<button class="fab fab-chat" type="button" data-assistant-open aria-haspopup="dialog" aria-controls="assistant" aria-expanded="false">${icon('chat')}<span>${esc(a.launcherLabel)}</span></button>` : `<a class="fab fab-wa" href="${esc(waLink(site))}" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp, opens in a new tab">${icon('whatsapp')}</a>`}
 </div>`;
 }
 
