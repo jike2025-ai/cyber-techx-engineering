@@ -6,11 +6,11 @@ import { readFileSync } from 'node:fs';
 let SITE = {};
 try { SITE = JSON.parse(readFileSync(new URL('../content/site.json', import.meta.url), 'utf8')); } catch { /* optional */ }
 
-const FORM_TYPES = new Set(['consultation', 'contact', 'assistant']);
+const FORM_TYPES = new Set(['consultation', 'contact', 'assistant', 'remote-support']);
 const LIMITS = { default: 200, description: 2000, message: 2000 };
-const REQUIRED = { consultation: ['fullName', 'phone', 'service', 'description'], contact: ['fullName', 'phone', 'subject', 'message'], assistant: ['fullName', 'phone', 'description'] };
-const ALLOWED = ['fullName', 'phone', 'email', 'service', 'product', 'description', 'propertyType', 'location', 'landmark', 'method', 'preferredDate', 'preferredTime', 'timeline', 'budget', 'contactMethod', 'subject', 'message', 'requestType', 'source'];
-const LABELS = { fullName: 'Name', phone: 'Phone / WhatsApp', email: 'Email', service: 'Service', product: 'Product', description: 'Description', propertyType: 'Property type', location: 'Location', landmark: 'Landmark', method: 'Consultation method', preferredDate: 'Preferred date', preferredTime: 'Preferred time', timeline: 'Timeline', budget: 'Budget', contactMethod: 'Preferred contact', subject: 'Subject', message: 'Message', requestType: 'Request type', source: 'Source' };
+const REQUIRED = { consultation: ['fullName', 'phone', 'service', 'description'], contact: ['fullName', 'phone', 'subject', 'message'], assistant: ['fullName', 'phone', 'description'], 'remote-support': ['fullName', 'phone', 'deviceType', 'issueCategory', 'description'] };
+const ALLOWED = ['ticketRef', 'fullName', 'phone', 'email', 'service', 'product', 'description', 'propertyType', 'location', 'landmark', 'method', 'preferredDate', 'preferredTime', 'timeline', 'budget', 'contactMethod', 'subject', 'message', 'requestType', 'source', 'deviceType', 'issueCategory', 'urgency'];
+const LABELS = { fullName: 'Name', phone: 'Phone / WhatsApp', email: 'Email', service: 'Service', product: 'Product', description: 'Description', propertyType: 'Property type', location: 'Location', landmark: 'Landmark', method: 'Consultation method', preferredDate: 'Preferred date', preferredTime: 'Preferred time', timeline: 'Timeline', budget: 'Budget', contactMethod: 'Preferred contact', subject: 'Subject', message: 'Message', requestType: 'Request type', source: 'Source', ticketRef: 'Ticket reference', deviceType: 'Device type', issueCategory: 'Issue category', urgency: 'Urgency' };
 
 // Best-effort in-memory rate limit (per warm instance). For stricter limits add Vercel Firewall / Upstash.
 const hits = new Map();
@@ -62,7 +62,7 @@ export default async function handler(req, res) {
 
   const key = process.env.RESEND_API_KEY;
   const to = (process.env.MAIL_TO || SITE.contact?.email || '').split(',').map((s) => s.trim()).filter(Boolean);
-  const subjectLine = type === 'contact' ? `Website message: ${f.subject}` : `${f.requestType === 'quote' ? 'Quote request' : 'Consultation request'}: ${f.service || 'Enquiry'} (${f.fullName})`;
+  const subjectLine = type === 'contact' ? `Website message: ${f.subject}` : type === 'remote-support' ? `Remote support ticket ${f.ticketRef || ''}: ${f.issueCategory || 'Issue'} — ${f.deviceType || 'Device'} (${f.fullName})${f.urgency === 'Urgent' ? ' [URGENT]' : ''}` : `${f.requestType === 'quote' ? 'Quote request' : 'Consultation request'}: ${f.service || 'Enquiry'} (${f.fullName})`;
   const rows = Object.entries(f).map(([k, v]) => [LABELS[k] || k, v]);
 
   if (!key) {
@@ -87,3 +87,4 @@ export default async function handler(req, res) {
     return fail(res, 502, 'send_failed', 'We could not send your request right now.');
   }
 }
+

@@ -35,6 +35,7 @@
     "consentText": "I agree that Cyber_Techx Engineering may use these details to respond to my request, as described in the Privacy Policy.",
     "successMessage": "Thank you. Your consultation request has been received. Cyber_Techx Engineering will review your request and contact you using the details provided.",
     "contactSuccessMessage": "Thank you. Your message has been received. Cyber_Techx Engineering will review it and reply using the details provided.",
+    "remoteSupportSuccessMessage": "Thank you. Your remote support ticket has been received. Cyber_Techx Engineering will review it and contact you on WhatsApp to confirm the scope, fee and session time before any remote access.",
     "errorMessage": "We could not send your request right now. Nothing has been lost on this page. Please try again, or send it to us on WhatsApp or email instead.",
     "serviceOptions": ["CCTV & Security", "Networking & Wi-Fi", "Smart Automation", "Gaming", "IT & AI Training", "Technical Support", "Product Purchase", "Other"],
     "propertyTypes": ["Home", "Apartment / estate", "Office", "Shop / retail", "School", "Warehouse", "Farm", "Other"],
@@ -76,6 +77,7 @@
       { "label": "Smart Automation & IoT", "href": "/smart-automation-iot/" },
       { "label": "Gaming & Gadgets", "href": "/gaming-gadgets/" },
       { "label": "IT & AI Training", "href": "/it-ai-training/" },
+      { "label": "Remote Support", "href": "/remote-support/" },
       { "label": "All services", "href": "/services/" }
     ],
     "primary": [
@@ -98,6 +100,7 @@
       { "label": "Testimonials", "href": "/testimonials/" },
       { "label": "Blog", "href": "/blog/" },
       { "label": "FAQ", "href": "/faq/" },
+      { "label": "Remote Support", "href": "/remote-support/" },
       { "label": "Contact", "href": "/contact/" }
     ],
     "legal": [
@@ -109,3 +112,4 @@
     ]
   }
 }
+

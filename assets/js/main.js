@@ -156,13 +156,23 @@
     return errors;
   }
   function collect(form) {
-    const f = {}; new FormData(form).forEach((v, k) => { if (!['website', 'loadedAt', 'consent', 'formType'].includes(k)) { const s = String(v).trim(); if (s) f[k] = s; } });
+    const f = {}; new FormData(form).forEach((v, k) => { if (!['website', 'loadedAt', 'consent', 'remoteConsent', 'formType'].includes(k)) { const s = String(v).trim(); if (s) f[k] = s; } });
     return f;
   }
   function fallbackText(form, fields) {
     const lines = Object.entries(fields).map(([k, v]) => `${k}: ${v}`);
     return `Hello Cyber_Techx Engineering, I tried the website form. ${lines.join(' | ')}`.slice(0, 900);
   }
+  const ticketRef = () => {
+    const d = new Date();
+    const ymd = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let suffix = '';
+    const buf = new Uint8Array(4);
+    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(buf); else buf.forEach((_, i) => { buf[i] = Math.floor(Math.random() * 256); });
+    buf.forEach((n) => { suffix += chars[n % chars.length]; });
+    return `CTX-RS-${ymd}-${suffix}`;
+  };
   $$('form[data-form]').forEach((form) => {
     const type = form.dataset.form;
     const summary = $('.form-error-summary', form); const status = $('.form-status', form); const fallback = $('.form-fallback', form);
@@ -187,13 +197,21 @@
         summary.hidden = false; summary.focus(); return;
       }
       const fields = collect(form);
+      if (type === 'remote-support') fields.ticketRef = ticketRef();
       const payload = { formType: type, fields, consent: true, website: form.elements.website.value, loadedAt: Number(form.elements.loadedAt.value), page: location.pathname };
       form.classList.add('is-loading'); form.setAttribute('aria-busy', 'true'); submitBtn.disabled = true;
       const res = await send(payload);
       form.classList.remove('is-loading'); form.removeAttribute('aria-busy'); submitBtn.disabled = false;
       status.classList.toggle('is-error', !res.ok); status.hidden = false;
       if (res.ok) {
-        status.innerHTML = `<p></p>`; status.firstChild.textContent = type === 'contact' ? cfg.forms.contactSuccessMessage : cfg.forms.successMessage;
+        if (type === 'remote-support' && fields.ticketRef) {
+          status.innerHTML = `<p></p><p>Your ticket reference is <strong></strong>. Keep it for our WhatsApp chat — we will confirm scope, fee and session time there. Never share your remote access code until the agreed session time.</p><p><a class="btn btn-outline" target="_blank" rel="noopener noreferrer">Confirm on WhatsApp</a></p>`;
+          status.firstChild.textContent = cfg.forms.remoteSupportSuccessMessage || cfg.forms.successMessage;
+          status.querySelector('strong').textContent = fields.ticketRef;
+          status.querySelector('a').href = waUrl(`Hello Cyber_Techx Engineering, I just opened remote support ticket ${fields.ticketRef}. Please confirm the scope, fee and session time.`);
+        } else {
+          status.innerHTML = `<p></p>`; status.firstChild.textContent = type === 'contact' ? cfg.forms.contactSuccessMessage : cfg.forms.successMessage;
+        }
         form.reset(); form.elements.loadedAt.value = String(Date.now());
       } else {
         const msg = res.status === 429 ? 'You have sent several requests in a short time. Please wait a few minutes and try again, or message us on WhatsApp.' : (res.data && res.data.message) || cfg.forms.errorMessage;
@@ -215,3 +233,4 @@
     catch { location.href = '/contact/'; }
   }));
 })();
+
