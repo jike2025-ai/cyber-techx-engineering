@@ -33,7 +33,7 @@ function testimonialsBlock(site, data, { heading = true } = {}) {
   const items = data.testimonials || [];
   const head = heading ? sectionHead({ eyebrow: 'Testimonials', title: 'What customers say', center: true, id: 'testimonials-h' }) : '';
   if (!items.length) {
-    return `${head}<div class="empty-state card"><span class="empty-icon">${icon('users')}</span><h3>Customer testimonials are coming soon</h3><p>We only publish feedback from real customers who have given permission. When we have it, it will appear here.</p>${btn('Talk to Cyber_Techx', '/contact/', 'outline')}</div>`;
+    return `${head}<div class="empty-state card"><span class="empty-icon">${icon('users')}</span><h3>Real feedback, published with permission</h3><p>We only publish testimonials from real customers who have given permission, so this space stays empty until we have feedback we are allowed to share.</p>${btn('Talk to Cyber_Techx', '/contact/', 'outline')}</div>`;
   }
   return `${head}<div class="testimonials" data-carousel>${items.map((t, i) => `<figure class="card testimonial${i === 0 ? ' is-active' : ''}" ${i ? 'hidden' : ''}><blockquote><p>${esc(t.quote)}</p></blockquote><figcaption><strong>${esc(t.name)}</strong>${t.role ? `<span>${esc(t.role)}</span>` : ''}</figcaption></figure>`).join('')}${items.length > 1 ? `<div class="carousel-controls"><button type="button" data-prev aria-label="Previous testimonial">${icon('arrow')}</button><button type="button" data-next aria-label="Next testimonial">${icon('arrow')}</button></div>` : ''}</div>`;
 }
@@ -84,12 +84,12 @@ export function buildPages(data) {
     const body = `
 <section class="hero"><div class="container hero-grid">
 <div class="hero-copy">
-<p class="eyebrow">Awka, Anambra · Nigeria</p>
+<p class="eyebrow">CCTV, Wi-Fi &amp; smart automation in Awka, Anambra</p>
 <h1><span class="h1-line">Smarter Technology.</span> <span class="h1-line">Safer Spaces.</span> <span class="h1-line grad">Better Connections.</span></h1>
-<p class="lead">Cyber_Techx Engineering delivers professional security, networking, smart automation, gaming, IT, and AI solutions designed for homes and businesses.</p>
+<p class="lead">Cyber_Techx Engineering installs and supports CCTV and security, networking and Wi-Fi, and smart automation for homes and businesses across Awka and Anambra — with gaming technology, technical support, and practical IT and AI training alongside.</p>
 <div class="btn-row">${btn('Book a Consultation', '/consultation/', 'primary')}${btn('Explore Our Services', '/services/', 'outline')}</div>
 <div class="btn-row btn-row-sub">${btn('View Products', '/products/', 'link')}${btnIcon('Chat on WhatsApp', wa(site.whatsappDefaultMessage), 'wa', 'whatsapp', WA_ATTR)}</div>
-<p class="trust-line" aria-label="${esc(site.tagline)}"><span>Reliable</span><i aria-hidden="true">|</i><span>Innovative</span><i aria-hidden="true">|</i><span>Secure</span></p>
+<p class="trust-line"><span>Itemised quotes</span><i aria-hidden="true">|</i><span>Plain-language handover</span><i aria-hidden="true">|</i><span>Support afterwards</span></p>
 </div>
 <div class="hero-visual" aria-hidden="false">
 <figure class="hero-photo hero-photo-main">${img({ base: 'project-wireless-link', w: 750, h: 1000, alt: 'Outdoor dish antenna on a mast beside a water-tank stand, with palm trees behind', sizesAttr: '(min-width: 900px) 30vw, 70vw', lazy: false })}</figure>
@@ -107,9 +107,9 @@ ${section(`<div class="intro-grid"><div>${sectionHead({ eyebrow: 'Who we are', t
 
 ${section(`${sectionHead({ eyebrow: 'Sound familiar?', title: 'Problems we help solve', center: true, id: 'problems-h' })}<ul class="problem-grid">${services.problems.map((p) => `<li class="reveal">${icon('check')}<span>${esc(p)}</span></li>`).join('')}</ul><p class="center-text">Cyber_Techx helps customers find suitable solutions through consultation, supply, installation, configuration, and support.</p>`, { cls: 'section-alt', labelledby: 'problems-h' })}
 
-${section(`${sectionHead({ eyebrow: 'Services', title: 'Everything technology, in one place', lead: 'Security, networking, automation, gaming, support and training from one trusted team.', id: 'services-h' })}<div class="grid cols-3">${services.services.map((s) => `<article class="card service-card reveal"><span class="card-icon">${icon(s.icon)}</span><h3>${esc(s.name)}</h3><p>${esc(s.summary)}</p><p><a class="text-link" href="${s.page ? '/' + s.page + '/' : '/services/#' + s.id}">Learn more ${icon('arrow')}</a></p></article>`).join('')}</div>`, { labelledby: 'services-h' })}
+${section(`${sectionHead({ eyebrow: 'Services', title: 'Core installation services, plus support and training', lead: 'CCTV and security, networking and Wi-Fi, and smart automation are the core. Gaming, technical support and IT/AI training sit alongside them.', id: 'services-h' })}<div class="grid cols-3">${services.services.map((s) => `<article class="card service-card reveal"><span class="card-icon">${icon(s.icon)}</span><h3>${esc(s.name)}</h3><p>${esc(s.summary)}</p><p><a class="text-link" href="${s.page ? '/' + s.page + '/' : '/services/#' + s.id}">Learn more ${icon('arrow')}</a></p></article>`).join('')}</div>`, { labelledby: 'services-h' })}
 
-${section(`${sectionHead({ eyebrow: 'Products', title: 'Featured products', lead: 'A small selection. Prices and availability are confirmed when you ask.', id: 'featured-h' })}<div class="grid cols-3">${featured.map(pcard).join('')}</div><p class="center-link">${btn('Explore the full catalogue', '/products/', 'outline')}</p>`, { cls: 'section-alt', labelledby: 'featured-h' })}
+${section(`${sectionHead({ eyebrow: 'Products', title: 'Featured products', lead: 'A small selection. Ask for the current price and availability, and we will confirm both before you commit — with itemised costs on your quote.', id: 'featured-h' })}<div class="grid cols-3">${featured.map(pcard).join('')}</div><p class="center-link">${btn('Explore the full catalogue', '/products/', 'outline')}</p>`, { cls: 'section-alt', labelledby: 'featured-h' })}
 
 ${section(`${sectionHead({ eyebrow: 'Solutions', title: 'Security, smart living, networking, gaming and training', id: 'solutions-h' })}<div class="feature-rows">${solutionRows}</div>`, { labelledby: 'solutions-h' })}
 
@@ -126,14 +126,14 @@ ${section(`${sectionHead({ eyebrow: 'How we work', title: 'From first message to
 
 ${section(`${sectionHead({ eyebrow: 'Projects', title: 'From our installations', lead: 'Photos of installation work. More projects will be added as they are documented.', id: 'proj-h' })}<div class="grid cols-3">${projects.projects.filter((p) => !p.placeholder).slice(0, 3).map((p) => projectCard(p, site)).join('')}</div><p class="center-link">${btn('See all projects', '/projects/', 'outline')}</p>`, { cls: 'section-alt', labelledby: 'proj-h' })}
 
-${section(testimonialsBlock(site, misc), { labelledby: 'testimonials-h' })}
+${misc.testimonials?.length ? section(testimonialsBlock(site, misc), { labelledby: 'testimonials-h' }) : ''}
 
 ${founderTeaser()}
 ${ctaBand({ title: 'Ready to upgrade your technology?', text: 'Tell us what you need. We will review your request and get back to you.', actions: `${btn('Book a Consultation', '/consultation/', 'primary')}${btn('Request a Quote', '/consultation/?type=quote', 'outline')}` })}
 
 ${faqPreview(faqs)}
 
-${section(`${sectionHead({ eyebrow: 'Resources', title: 'Latest resources', lead: 'Practical guides are on the way.', id: 'res-h' })}<div class="grid cols-3">${misc.posts.slice(0, 3).map(postCard).join('')}</div><p class="center-link">${btn('Visit the resource centre', '/blog/', 'outline')}</p>`, { cls: 'section-alt', labelledby: 'res-h' })}
+${misc.posts.some((p) => p.status !== 'coming-soon') ? section(`${sectionHead({ eyebrow: 'Resources', title: 'Latest resources', lead: 'Practical, plain-language guides.', id: 'res-h' })}<div class="grid cols-3">${misc.posts.filter((p) => p.status !== 'coming-soon').slice(0, 3).map(postCard).join('')}</div><p class="center-link">${btn('Visit the resource centre', '/blog/', 'outline')}</p>`, { cls: 'section-alt', labelledby: 'res-h' }) : ''}
 
 ${section(`<div class="contact-cta"><div>${sectionHead({ eyebrow: 'Contact', title: 'Talk to Cyber_Techx', id: 'cc-h' })}<p class="lead">${esc(site.contact.addressLine)} · ${esc(site.contact.phoneDisplay)}</p></div><div class="btn-row">${btnIcon('Call ' + esc(site.contact.phoneDisplay), 'tel:' + site.contact.phoneTel, 'primary', 'phone')}${btnIcon('WhatsApp', wa(site.whatsappDefaultMessage), 'wa', 'whatsapp', WA_ATTR)}${btn('Contact page', '/contact/', 'outline')}</div></div>`, { labelledby: 'cc-h' })}`;
     add({
@@ -165,7 +165,7 @@ ${section(`<div class="contact-cta"><div>${sectionHead({ eyebrow: 'Contact', tit
     const cats = products.categories.map((c) => `<section class="product-cat" id="cat-${c.id}" aria-labelledby="cat-${c.id}-h"><header class="section-head"><h2 id="cat-${c.id}-h">${esc(c.name)}</h2><p class="lead">${esc(c.intro)}</p></header><div class="grid cols-3">${c.items.map((i) => productCard({ ...i, icon: c.icon }, c.name)).join('')}</div></section>`).join('');
     add({
       path: '/products/', title: 'Products & Catalogue', description: 'Browse CCTV cameras, DVRs and NVRs, Wi-Fi and 4G LTE routers, mesh systems, smart devices, gaming gear and computer accessories. Ask for a price or request a quote.',
-      body: `${pageHero({ eyebrow: 'Catalogue', title: 'Products & Catalogue', lead: 'Browse by category. We do not list prices here unless confirmed. Ask for a price or request a quote and we will confirm availability.', trail: trailFor('Products', '/products/') })}
+      body: `${pageHero({ eyebrow: 'Catalogue', title: 'Products & Catalogue', lead: 'Browse by category. Prices are only listed here once confirmed, so ask for the current price and availability or request a quote and we will confirm both, with itemised costs and no hidden fees.', trail: trailFor('Products', '/products/') })}
 <div class="container catalogue"><div class="catalogue-tools"><nav aria-label="Product categories"><ul class="chip-nav">${nav}</ul></nav>
 <div class="searchbox"><label class="visually-hidden" for="product-search">Search products</label>${icon('search')}<input id="product-search" type="search" placeholder="Search products" autocomplete="off" data-product-search></div></div>
 <p class="muted result-count" data-result-count aria-live="polite"></p>
@@ -252,14 +252,16 @@ ${ctaBand({ title: L.primary + '?', text: 'Send us your details. We review each 
   /* CONSULTATION */
   {
     const f = site.forms;
-    const fields = [
+    const essentialFields = [
       `<div class="field is-full"><fieldset class="segmented"><legend>What would you like to do?</legend><label><input type="radio" name="requestType" value="consultation" checked><span>Book a consultation</span></label><label><input type="radio" name="requestType" value="quote"><span>Request a quote</span></label></fieldset></div>`,
       field({ id: 'fullName', label: 'Full name', required: true, autocomplete: 'name' }),
       field({ id: 'phone', label: 'Phone / WhatsApp', type: 'tel', required: true, autocomplete: 'tel', attrs: 'inputmode="tel" pattern="[+0-9][0-9 ()+\\-]{6,19}"', hint: 'For example 0801 234 5678' }),
-      field({ id: 'email', label: 'Email', type: 'email', autocomplete: 'email' }),
       field({ id: 'service', label: 'Service needed', required: true, options: f.serviceOptions }),
+      field({ id: 'description', label: 'What do you need?', type: 'textarea', required: true, full: true, rows: 4, hint: 'A short description is enough to start. What is the problem you want to solve?' }),
+    ].join('');
+    const optionalFields = [
+      field({ id: 'email', label: 'Email', type: 'email', autocomplete: 'email' }),
       field({ id: 'product', label: 'Product (if asking about a product)', hint: 'Filled automatically when you come from a product card.' }),
-      field({ id: 'description', label: 'Project description', type: 'textarea', required: true, full: true, rows: 5, hint: 'What do you need and what is the problem you want to solve?' }),
       field({ id: 'propertyType', label: 'Property / site type', options: f.propertyTypes }),
       field({ id: 'location', label: 'Installation location', autocomplete: 'address-level2', hint: 'Area or town' }),
       field({ id: 'landmark', label: 'Nearby landmark' }),
@@ -267,14 +269,15 @@ ${ctaBand({ title: L.primary + '?', text: 'Send us your details. We review each 
       field({ id: 'preferredDate', label: 'Preferred date', type: 'date' }),
       field({ id: 'preferredTime', label: 'Preferred time', options: f.times }),
       field({ id: 'timeline', label: 'Desired project timeline', options: f.timelines }),
-      field({ id: 'budget', label: 'Customer budget range', hint: 'Optional. A rough figure or range helps us suggest suitable options.' }),
+      field({ id: 'budget', label: 'Budget range', hint: 'A rough figure or range helps us suggest suitable options.' }),
       field({ id: 'contactMethod', label: 'Preferred contact method', options: f.contactMethods }),
     ].join('');
+    const fields = `${essentialFields}<details class="field is-full form-more"><summary>Add optional details</summary><p class="hint">These help us quote accurately and arrange the consultation. You can skip them and we will ask if needed.</p><div class="form-grid form-more-grid">${optionalFields}</div></details>`;
     add({
       path: '/consultation/', title: 'Book a Consultation or Request a Quote', description: 'Book an in-store, on-site or virtual consultation, or request a quote, for CCTV, networking, smart automation, gaming, training or technical support in Awka.',
       body: `${pageHero({ eyebrow: 'Consultation', title: 'Book a consultation or request a quote', lead: 'Tell us what you need. We review every request and contact you using the details you provide. Your consultation is confirmed once we reply.', trail: trailFor('Consultation', '/consultation/') })}
 <section class="section"><div class="container split">
-<div>${formShell({ formType: 'consultation', fields, submitLabel: 'Send my request' })}</div>
+<div>${formShell({ formType: 'consultation', fields, submitLabel: 'Send my request', intro: 'Start with the essentials: your name, phone or WhatsApp number, the service and a short description. Everything else is optional.' })}</div>
 <aside class="side"><div class="card"><h2 class="h3">What happens next</h2><ol class="mini-steps"><li>We review your request.</li><li>We contact you by your preferred method.</li><li>We agree the time, place and scope with you.</li></ol><p class="muted">Nothing is booked until we reply to confirm it.</p></div>
 <div class="card"><h2 class="h3">Prefer to talk now?</h2><div class="stack">${btnIcon('Call ' + esc(site.contact.phoneDisplay), 'tel:' + site.contact.phoneTel, 'outline', 'phone')}${btnIcon('WhatsApp us', wa(site.whatsappDefaultMessage), 'wa', 'whatsapp', WA_ATTR)}</div></div></aside></div></section>`,
       schema: [crumbsLd(trailFor('Consultation', '/consultation/'))],
@@ -338,18 +341,20 @@ ${ctaBand({ title: 'Talk to Cyber_Techx', text: 'Tell us what you are trying to 
   /* TESTIMONIALS */
   add({
     path: '/testimonials/', title: 'Testimonials', description: 'Customer feedback for Cyber_Techx Engineering. Testimonials appear here once real customers have given permission.',
-    body: `${pageHero({ eyebrow: 'Testimonials', title: 'What customers say', lead: 'We publish only genuine feedback from real customers who have given permission.', trail: trailFor('Testimonials', '/testimonials/') })}${section(testimonialsBlock(site, misc, { heading: false }))}${ctaBand({ title: 'Become our next happy customer', text: 'Tell us what you need and we will take it from there.', actions: btn('Book a Consultation', '/consultation/', 'primary') })}`,
+    body: `${pageHero({ eyebrow: 'Testimonials', title: 'What customers say', lead: 'We publish only genuine feedback from real customers who have given permission.', trail: trailFor('Testimonials', '/testimonials/') })}${section(testimonialsBlock(site, misc, { heading: false }))}${ctaBand({ title: 'Tell us what you need', text: 'Describe your space or problem and we will take it from there.', actions: btn('Book a Consultation', '/consultation/', 'primary') })}`,
     schema: [crumbsLd(trailFor('Testimonials', '/testimonials/'))],
   });
 
   /* BLOG */
   {
     add({
-      path: '/blog/', title: 'Blog & Tech Resources', description: 'Practical guides on CCTV, Wi-Fi, smart homes, AI and digital skills from Cyber_Techx Engineering. New guides coming soon.',
-      body: `${pageHero({ eyebrow: 'Resources', title: 'Blog & Tech Resources', lead: 'Plain-language guides to help you choose, plan and look after your technology. The first articles are on the way.', trail: trailFor('Blog', '/blog/') })}
-<section class="section"><div class="container"><div class="filter-bar" role="group" aria-label="Filter articles"><button type="button" class="chip-btn is-active" data-filter="all" aria-pressed="true">All</button>${misc.blogCategories.map((c) => `<button type="button" class="chip-btn" data-filter="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join('')}</div>
-<div class="grid cols-3" data-filter-grid>${misc.posts.map(postCard).join('')}</div>
-<div class="empty-state card" data-empty hidden><h3>No articles in this category yet</h3><p>We are still writing. Check back soon.</p></div></div></section>`,
+      path: '/blog/', title: 'Blog & Tech Resources', description: 'Practical guides on CCTV, Wi-Fi, smart homes, AI and digital skills from Cyber_Techx Engineering, plus links to services and quick answers.',
+      body: `${pageHero({ eyebrow: 'Resources', title: 'Blog & Tech Resources', lead: 'Plain-language guidance to help you choose, plan and look after your technology.', trail: trailFor('Blog', '/blog/') })}
+${misc.posts.some((p) => p.status !== 'coming-soon')
+        ? `<section class="section"><div class="container"><div class="filter-bar" role="group" aria-label="Filter articles"><button type="button" class="chip-btn is-active" data-filter="all" aria-pressed="true">All</button>${misc.blogCategories.map((c) => `<button type="button" class="chip-btn" data-filter="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join('')}</div>
+<div class="grid cols-3" data-filter-grid>${misc.posts.filter((p) => p.status !== 'coming-soon').map(postCard).join('')}</div>
+<div class="empty-state card" data-empty hidden><h3>No articles in this category yet</h3><p>Try another category, or ask us directly.</p></div></div></section>`
+        : section(`<div class="empty-state card"><h2 class="h3">Guides are being prepared</h2><p>We are writing practical guides on CCTV, Wi-Fi, smart homes and digital skills. Until they are published, these pages should help:</p><div class="btn-row">${btn('Browse services', '/services/', 'primary')}${btn('Read quick answers', '/faq/', 'outline')}${btn('Ask Cyber_Techx', '/contact/', 'outline')}</div></div>`)}`,
       schema: [crumbsLd(trailFor('Blog', '/blog/'))],
     });
   }
