@@ -109,6 +109,9 @@ ${section(`${sectionHead({ eyebrow: 'Sound familiar?', title: 'Problems we help 
 
 ${section(`${sectionHead({ eyebrow: 'Services', title: 'Everything technology, in one place', lead: 'Security, networking, automation, gaming, support and training from one trusted team.', id: 'services-h' })}<div class="grid cols-3">${services.services.map((s) => `<article class="card service-card reveal"><span class="card-icon">${icon(s.icon)}</span><h3>${esc(s.name)}</h3><p>${esc(s.summary)}</p><p><a class="text-link" href="${s.page ? '/' + s.page + '/' : '/services/#' + s.id}">Learn more ${icon('arrow')}</a></p></article>`).join('')}</div>`, { labelledby: 'services-h' })}
 
+${section(`<div class="intro-grid"><div>${sectionHead({ eyebrow: 'Remote Support', title: 'Computer problem? We can fix it remotely.', id: 'remote-h' })}<p class="lead">Open a support ticket, agree the fee on WhatsApp, then watch while we connect securely to your laptop, computer, server or MikroTik router and fix the issue with you — from anywhere.</p><div class="btn-row">${btn('Book Remote Support', '/remote-support/', 'primary')}${btn('How it works', '/remote-support/#remote-how-h', 'outline')}</div></div>
+<blockquote class="value-prop reveal"><p>Slow PC, software trouble, Wi-Fi or MikroTik issues: no need to carry your device across town first. You only share a one-time code at the agreed session time, and you can end the session anytime.</p></blockquote></div>`, { cls: 'section-alt', labelledby: 'remote-h' })}
+
 ${section(`${sectionHead({ eyebrow: 'Products', title: 'Featured products', lead: 'A small selection. Product images are examples; exact models, prices and availability are confirmed when you ask.', id: 'featured-h' })}<div class="grid cols-3">${featured.map(pcard).join('')}</div><p class="center-link">${btn('Explore the full catalogue', '/products/', 'outline')}</p>`, { cls: 'section-alt', labelledby: 'featured-h' })}
 
 ${section(`${sectionHead({ eyebrow: 'Solutions', title: 'Security, smart living, networking, gaming and training', id: 'solutions-h' })}<div class="feature-rows">${solutionRows}</div>`, { labelledby: 'solutions-h' })}
@@ -150,7 +153,7 @@ ${section(`<div class="contact-cta"><div>${sectionHead({ eyebrow: 'Contact', tit
         : iconTile(s.icon, s.name);
       return `<article class="service-row reveal${i % 2 ? ' is-flip' : ''}" id="${s.id}"><div class="feature-media${s.image ? ' has-photo' : ''}">${media}</div><div class="feature-copy"><p class="eyebrow">${esc(s.name)}</p><h2>${esc(s.summary)}</h2><p>${esc(s.description)}</p>
 <div class="two-col"><div><h3>What we offer</h3>${ticks(s.offerings)}</div><div><h3>Benefits</h3>${ticks(s.benefits)}<h3>Typical use cases</h3>${chips(s.useCases)}</div></div>
-<div class="btn-row">${btn('Book a Consultation', consultUrl(s.formService), 'primary')}${btn('Request a Quote', consultUrl(s.formService, 'quote'), 'outline')}${s.page ? btn('Learn more', '/' + s.page + '/', 'link') : ''}</div></div></article>`;
+<div class="btn-row">${btn('Book a Consultation', consultUrl(s.formService), 'primary')}${btn('Request a Quote', consultUrl(s.formService, 'quote'), 'outline')}${s.page ? btn('Learn more', '/' + s.page + '/', 'link') : ''}${s.id === 'support' ? btn('Remote Support', '/remote-support/', 'outline') : ''}</div></div></article>`;
     }).join('');
     add({
       path: '/services/', title: 'Services', description: 'CCTV and security, networking and Wi-Fi, smart automation, gaming, tech support, internet café access and IT/AI training from Cyber_Techx Engineering in Awka.',
@@ -246,6 +249,68 @@ ${ctaBand({ title: L.primary + '?', text: 'Send us your details. We review each 
       path, title: L.title, description: L.desc, body,
       schema: [crumbsLd(trail), { '@context': 'https://schema.org', '@type': 'Service', name: s.name, description: L.desc, provider: { '@type': 'LocalBusiness', name: site.name, telephone: site.contact.phoneTel } }],
       ogImage: s.image && s.imageExt !== 'svg' ? `/assets/img/${s.image}-${s.image.includes('cctv') ? 1200 : 960}.webp` : undefined,
+    });
+  }
+
+  /* REMOTE SUPPORT */
+  {
+    const f = site.forms;
+    const supportSvc = svc('support');
+    const media = supportSvc && supportSvc.image
+      ? img({ base: supportSvc.image, sizes: [480, 960], w: 960, h: 720, alt: supportSvc.imageAlt || 'Illustration of a technician repairing a desktop computer', ext: supportSvc.imageExt || 'webp', sizesAttr: '(min-width: 900px) 45vw, 100vw', lazy: false })
+      : iconTile('wrench', 'Remote support');
+    const fields = [
+      field({ id: 'fullName', label: 'Full name', required: true, autocomplete: 'name' }),
+      field({ id: 'phone', label: 'WhatsApp number', type: 'tel', required: true, autocomplete: 'tel', attrs: 'inputmode="tel" pattern="[+0-9][0-9 ()+\\-]{6,19}"', hint: 'We confirm scope, fee and session time on WhatsApp. For example 0801 234 5678' }),
+      field({ id: 'email', label: 'Email', type: 'email', autocomplete: 'email' }),
+      field({ id: 'deviceType', label: 'Device type', required: true, options: ['Windows laptop', 'Windows desktop', 'Mac', 'Server', 'MikroTik router', 'CCTV / NVR', 'Other'] }),
+      field({ id: 'issueCategory', label: 'Issue category', required: true, options: ['Slow PC', 'Software install / setup', 'Network / Wi-Fi problem', 'MikroTik configuration', 'Server issue', 'Email problem', 'Printer problem', 'Virus / security check', 'CCTV remote viewing setup', 'Other'] }),
+      field({ id: 'description', label: 'Describe the problem', type: 'textarea', required: true, full: true, rows: 5, hint: 'What is happening, when did it start, and any error message you can see? Never include passwords, PINs, codes or bank details.' }),
+      field({ id: 'urgency', label: 'Urgency', required: true, options: ['Normal', 'Urgent'] }),
+      field({ id: 'preferredDate', label: 'Preferred date', type: 'date' }),
+      field({ id: 'preferredTime', label: 'Preferred time', options: f.times }),
+      field({ id: 'contactMethod', label: 'Preferred contact method', options: f.contactMethods }),
+      `<div class="field is-full consent"><label class="check"><input type="checkbox" id="remote-consent" name="remoteConsent" required aria-describedby="remote-consent-err"><span>I understand the fee is confirmed with me first, before payment and before any remote access. I will only share my one-time remote access code at the agreed session time, on WhatsApp or a call — never in this form. I can watch the session and end it at any time.</span></label><p class="field-error" id="remote-consent-err" hidden></p></div>`,
+    ].join('');
+    const remoteFaqs = [
+      { q: 'How do I pay?', a: 'Open a ticket first. We review the problem, confirm the scope and the session fee with you on WhatsApp, and only then do you pay by the method we confirm with you. No remote access happens before the fee is agreed.' },
+      { q: 'When do I share my remote access code?', a: 'Only at the agreed session time, on WhatsApp or a call with Cyber_Techx. Never put the code in this form, and never share passwords, PINs, one-time codes or bank details with anyone — we will never ask for banking passwords.' },
+      { q: 'Which remote tool will we use?', a: 'We guide you to open a trusted tool such as RustDesk, AnyDesk or TeamViewer on your computer, or WinBox / WebFig for a MikroTik router. You see everything on your screen and can end the session at any time.' },
+      { q: 'How long does a session take?', a: 'It depends on the problem. Simple fixes are often quick; network, server and MikroTik work can take longer. We agree the scope and fee before we start, and tell you if more time is needed.' },
+      { q: 'What if the problem cannot be fixed remotely?', a: 'Some faults are hardware or cabling and need hands on the device. If so, we explain what we found and agree an on-site visit or repair with you — the remote session still saves you guesswork.' },
+      { q: 'What do I need for the session?', a: 'The device switched on, a working internet connection, power (plug in laptops), and a few minutes at the agreed time. For routers and servers, have the device reachable on your network.' },
+    ];
+    add({
+      path: '/remote-support/', title: 'Remote IT Support — Book a Remote Session',
+      description: 'Book a remote IT support session with Cyber_Techx Engineering: PC and software fixes, Wi-Fi and network troubleshooting, MikroTik configuration, server help and CCTV remote viewing setup, fixed from anywhere.',
+      body: `${pageHero({ eyebrow: 'Remote Support', title: 'Remote IT Support — fixed from anywhere', lead: 'Computer problem? Open a ticket, agree the fee on WhatsApp, then watch while a Cyber_Techx engineer connects securely to your laptop, computer, server or MikroTik router and fixes it with you.', trail: trailFor('Remote Support', '/remote-support/'), media: `<div class="feature-media has-photo">${media}</div>`, actions: `${btn('Open a support ticket', '#ticket', 'primary')}${btnIcon('WhatsApp us', wa('Hello Cyber_Techx Engineering, I need remote IT support.'), 'wa', 'whatsapp', WA_ATTR)}` })}
+${section(`${sectionHead({ eyebrow: 'What we can fix remotely', title: 'Help for the devices you depend on', id: 'remote-fix-h' })}${featureGrid([
+        { title: 'PC & laptop problems', text: 'Slow computers, startup issues, updates, drivers and everyday Windows or Mac trouble.' },
+        { title: 'Software & email', text: 'Software installation and setup, email configuration, printer setup and account sign-in help.' },
+        { title: 'Wi-Fi & networks', text: 'Weak coverage, dropped connections, router settings and home or office network troubleshooting.' },
+        { title: 'MikroTik routers', text: 'Configuration, hotspot and user management, queues, VPN and firewall basics via WinBox or WebFig.' },
+        { title: 'Servers & CCTV viewing', text: 'Server checks and settings, plus setting up phone viewing for your CCTV/NVR system.' },
+        { title: 'Security check', text: 'Virus and malware checks, suspicious pop-ups, browser hijacks and safer settings.' },
+      ])}`, { labelledby: 'remote-fix-h' })}
+${section(`${sectionHead({ eyebrow: 'How it works', title: 'Four steps, no surprises', id: 'remote-how-h' })}${processSteps([
+        { title: 'Open a ticket', text: 'Tell us the device and the problem using the form below. You get a ticket reference straight away.' },
+        { title: 'Agree scope & fee', text: 'We confirm on WhatsApp what we will do and the session fee. Nothing is charged and nobody connects before you agree.' },
+        { title: 'Pay & schedule', text: 'Pay by the method confirmed with you and pick a session time that suits you.' },
+        { title: 'Connect & fix', text: 'At the session time you open the remote tool and share the one-time code. You watch everything and can end the session anytime.' },
+      ])}`, { cls: 'section-alt', labelledby: 'remote-how-h' })}
+${section(`<div class="two-col"><div><h2>Tools we use</h2><p>We use trusted, well-known remote tools — you install or open the one we agree on, and access only works with the one-time code you share at session time.</p>${ticks(['RustDesk, AnyDesk or TeamViewer for laptops and computers', 'WinBox, WebFig or SSH for MikroTik routers, as directed by your engineer', 'Your screen stays visible to you throughout', 'You can disconnect instantly at any moment'])}</div>
+<div><h2>Your safety rules</h2>${ticks(['Never share passwords, PINs, OTPs or bank details — in this form or anywhere', 'Share your remote code only at the agreed session time, on WhatsApp or a call', 'Cyber_Techx will never ask for banking passwords', 'No fee agreed, no session: pricing is confirmed before payment and access'])}</div></div>
+<div class="notice card spaced">${icon('shield')}<div><h3>Session fees</h3><p>Quick fix, standard session and server/MikroTik sessions are priced by scope. Your exact fee is confirmed on WhatsApp before you pay — no hidden charges, and no remote access before agreement.</p></div></div>`, { labelledby: 'remote-how-h' })}
+<section class="section section-alt" id="ticket" aria-labelledby="ticket-h"><div class="container">
+${sectionHead({ eyebrow: 'Open a ticket', title: 'Book your remote session', lead: 'Fill this in and we reply on WhatsApp to confirm scope, fee and time. Keep your ticket reference for the chat.', id: 'ticket-h' })}
+<div class="split"><div>${formShell({ formType: 'remote-support', fields, submitLabel: 'Open my support ticket' })}</div>
+<aside class="side"><div class="card"><h2 class="h3">What happens next</h2><ol class="mini-steps"><li>You get a ticket reference (for example CTX-RS-20261220-AB12).</li><li>We message you on WhatsApp to confirm scope and fee.</li><li>You pay by the confirmed method and we schedule the session.</li><li>At session time, you share the one-time code and watch the fix.</li></ol><p class="muted">Your preferred date and time are a request; the session is confirmed once we reply.</p></div>
+<div class="card"><h2 class="h3">Before the session</h2>${ticks(['Device switched on and plugged into power', 'Working internet connection', 'Any error messages noted or photographed', 'A few quiet minutes at the agreed time'])}</div>
+<div class="card"><h2 class="h3">Prefer to talk now?</h2><div class="stack">${btnIcon('Call ' + esc(site.contact.phoneDisplay), 'tel:' + site.contact.phoneTel, 'outline', 'phone')}${btnIcon('WhatsApp us', wa('Hello Cyber_Techx Engineering, I need remote IT support.'), 'wa', 'whatsapp', WA_ATTR)}</div></div></aside></div>
+</div></section>
+${section(`${sectionHead({ eyebrow: 'FAQ', title: 'Remote support questions', center: true, id: 'remote-faq-h' })}${faqList(remoteFaqs)}`, { labelledby: 'remote-faq-h' })}
+${ctaBand({ title: 'Still stuck?', text: 'Open a ticket and let a Cyber_Techx engineer look at it with you, wherever you are.', actions: `${btn('Open a support ticket', '#ticket', 'primary')}${btnIcon('WhatsApp us', wa('Hello Cyber_Techx Engineering, I need remote IT support.'), 'wa', 'whatsapp', WA_ATTR)}` })}`,
+      schema: [crumbsLd(trailFor('Remote Support', '/remote-support/')), { '@context': 'https://schema.org', '@type': 'Service', name: 'Remote IT Support', description: 'Remote computer, network, MikroTik router and server support sessions booked online.', provider: { '@type': 'LocalBusiness', name: site.name, telephone: site.contact.phoneTel } }],
     });
   }
 
@@ -438,3 +503,4 @@ ${field({ id: 'calc-install', label: 'Installation (₦)', type: 'number', attrs
 
   return pages.map((p) => ({ ...p, html: layout(p) }));
 }
+

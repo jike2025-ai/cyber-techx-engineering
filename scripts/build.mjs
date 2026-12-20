@@ -40,7 +40,7 @@ ctx.publicConfig = {
   siteName: site.name, handle: site.handle,
   contact: { phone: site.contact.phoneTel, phoneDisplay: site.contact.phoneDisplay, whatsapp: site.contact.whatsappNumber, email: site.contact.email },
   whatsappDefaultMessage: site.whatsappDefaultMessage,
-  forms: { endpoint: site.forms.endpoint, minFillSeconds: site.forms.minFillSeconds, successMessage: site.forms.successMessage, contactSuccessMessage: site.forms.contactSuccessMessage, errorMessage: site.forms.errorMessage, options: { methods: site.forms.methods, propertyTypes: site.forms.propertyTypes, timelines: site.forms.timelines, times: site.forms.times, contactMethods: site.forms.contactMethods } },
+  forms: { endpoint: site.forms.endpoint, minFillSeconds: site.forms.minFillSeconds, successMessage: site.forms.successMessage, contactSuccessMessage: site.forms.contactSuccessMessage, remoteSupportSuccessMessage: site.forms.remoteSupportSuccessMessage, errorMessage: site.forms.errorMessage, options: { methods: site.forms.methods, propertyTypes: site.forms.propertyTypes, timelines: site.forms.timelines, times: site.forms.times, contactMethods: site.forms.contactMethods } },
   assistant: site.assistant,
   assistantScript: ctx.assetV['/assets/js/assistant.js'] ? `/assets/js/assistant.js?v=${ctx.assetV['/assets/js/assistant.js']}` : '/assets/js/assistant.js',
   promotions: { allowStacking: !!data.misc.promotions.allowStacking, items: activePromos.map(({ code, label, type, value, minSubtotal, appliesTo }) => ({ code, label, type, value, minSubtotal: minSubtotal || 0, appliesTo })) },
@@ -74,3 +74,4 @@ writeFileSync(join(DIST, 'assets', 'site.webmanifest'), JSON.stringify({
 }, null, 2));
 
 console.log(`Built ${pages.length} pages → dist/  (siteUrl: ${siteUrl || 'not set'})`);
+
