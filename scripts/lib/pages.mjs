@@ -77,7 +77,7 @@ export function buildPages(data) {
     const solutionRows = ['cctv', 'network', 'smart', 'gaming', 'training'].map((id, i) => {
       const s = svc(id);
       const media = s.image
-        ? img({ base: s.image, sizes: s.image.includes('cctv') ? [640, 1200] : [480, 960], w: s.image.includes('cctv') ? 1000 : 750, h: s.image.includes('cctv') ? 750 : 1000, alt: s.imageAlt, sizesAttr: '(min-width: 900px) 40vw, 90vw' })
+        ? img({ base: s.image, sizes: s.image.includes('cctv') ? [640, 1200] : [480, 960], w: s.image.includes('cctv') ? 1000 : s.imageExt === 'svg' ? 960 : 750, h: s.image.includes('cctv') ? 750 : s.imageExt === 'svg' ? 720 : 1000, alt: s.imageAlt, ext: s.imageExt || 'webp', sizesAttr: '(min-width: 900px) 40vw, 90vw' })
         : iconTile(s.icon, s.name);
       return `<article class="feature-row reveal${i % 2 ? ' is-flip' : ''}"><div class="feature-media${s.image ? ' has-photo' : ''}">${media}</div><div class="feature-copy"><p class="eyebrow">${esc(s.name)}</p><h3>${esc(s.summary)}</h3><p>${esc(s.description)}</p>${ticks(s.benefits.slice(0, 3))}<div class="btn-row">${btn(esc(s.cta), '/' + s.page + '/', 'primary')}${btn('Request a Quote', consultUrl(s.formService, 'quote'), 'outline')}</div></div></article>`;
     }).join('');
@@ -109,7 +109,7 @@ ${section(`${sectionHead({ eyebrow: 'Sound familiar?', title: 'Problems we help 
 
 ${section(`${sectionHead({ eyebrow: 'Services', title: 'Everything technology, in one place', lead: 'Security, networking, automation, gaming, support and training from one trusted team.', id: 'services-h' })}<div class="grid cols-3">${services.services.map((s) => `<article class="card service-card reveal"><span class="card-icon">${icon(s.icon)}</span><h3>${esc(s.name)}</h3><p>${esc(s.summary)}</p><p><a class="text-link" href="${s.page ? '/' + s.page + '/' : '/services/#' + s.id}">Learn more ${icon('arrow')}</a></p></article>`).join('')}</div>`, { labelledby: 'services-h' })}
 
-${section(`${sectionHead({ eyebrow: 'Products', title: 'Featured products', lead: 'A small selection. Prices and availability are confirmed when you ask.', id: 'featured-h' })}<div class="grid cols-3">${featured.map(pcard).join('')}</div><p class="center-link">${btn('Explore the full catalogue', '/products/', 'outline')}</p>`, { cls: 'section-alt', labelledby: 'featured-h' })}
+${section(`${sectionHead({ eyebrow: 'Products', title: 'Featured products', lead: 'A small selection. Product images are examples; exact models, prices and availability are confirmed when you ask.', id: 'featured-h' })}<div class="grid cols-3">${featured.map(pcard).join('')}</div><p class="center-link">${btn('Explore the full catalogue', '/products/', 'outline')}</p>`, { cls: 'section-alt', labelledby: 'featured-h' })}
 
 ${section(`${sectionHead({ eyebrow: 'Solutions', title: 'Security, smart living, networking, gaming and training', id: 'solutions-h' })}<div class="feature-rows">${solutionRows}</div>`, { labelledby: 'solutions-h' })}
 
@@ -146,7 +146,7 @@ ${section(`<div class="contact-cta"><div>${sectionHead({ eyebrow: 'Contact', tit
   {
     const rows = services.services.map((s, i) => {
       const media = s.image
-        ? img({ base: s.image, sizes: s.image.includes('cctv') ? [640, 1200] : [480, 960], w: s.image.includes('cctv') ? 1000 : 750, h: s.image.includes('cctv') ? 750 : 1000, alt: s.imageAlt, sizesAttr: '(min-width: 900px) 40vw, 90vw' })
+        ? img({ base: s.image, sizes: s.image.includes('cctv') ? [640, 1200] : [480, 960], w: s.image.includes('cctv') ? 1000 : s.imageExt === 'svg' ? 960 : 750, h: s.image.includes('cctv') ? 750 : s.imageExt === 'svg' ? 720 : 1000, alt: s.imageAlt, ext: s.imageExt || 'webp', sizesAttr: '(min-width: 900px) 40vw, 90vw' })
         : iconTile(s.icon, s.name);
       return `<article class="service-row reveal${i % 2 ? ' is-flip' : ''}" id="${s.id}"><div class="feature-media${s.image ? ' has-photo' : ''}">${media}</div><div class="feature-copy"><p class="eyebrow">${esc(s.name)}</p><h2>${esc(s.summary)}</h2><p>${esc(s.description)}</p>
 <div class="two-col"><div><h3>What we offer</h3>${ticks(s.offerings)}</div><div><h3>Benefits</h3>${ticks(s.benefits)}<h3>Typical use cases</h3>${chips(s.useCases)}</div></div>
@@ -165,7 +165,7 @@ ${section(`<div class="contact-cta"><div>${sectionHead({ eyebrow: 'Contact', tit
     const cats = products.categories.map((c) => `<section class="product-cat" id="cat-${c.id}" aria-labelledby="cat-${c.id}-h"><header class="section-head"><h2 id="cat-${c.id}-h">${esc(c.name)}</h2><p class="lead">${esc(c.intro)}</p></header><div class="grid cols-3">${c.items.map((i) => productCard({ ...i, icon: c.icon }, c.name)).join('')}</div></section>`).join('');
     add({
       path: '/products/', title: 'Products & Catalogue', description: 'Browse CCTV cameras, DVRs and NVRs, Wi-Fi and 4G LTE routers, mesh systems, smart devices, gaming gear and computer accessories. Ask for a price or request a quote.',
-      body: `${pageHero({ eyebrow: 'Catalogue', title: 'Products & Catalogue', lead: 'Browse by category. We do not list prices here unless confirmed. Ask for a price or request a quote and we will confirm availability.', trail: trailFor('Products', '/products/') })}
+      body: `${pageHero({ eyebrow: 'Catalogue', title: 'Products & Catalogue', lead: 'Browse by category. Product images are examples; exact models may vary. We do not list prices here unless confirmed. Ask for a price or request a quote and we will confirm availability.', trail: trailFor('Products', '/products/') })}
 <div class="container catalogue"><div class="catalogue-tools"><nav aria-label="Product categories"><ul class="chip-nav">${nav}</ul></nav>
 <div class="searchbox"><label class="visually-hidden" for="product-search">Search products</label>${icon('search')}<input id="product-search" type="search" placeholder="Search products" autocomplete="off" data-product-search></div></div>
 <p class="muted result-count" data-result-count aria-live="polite"></p>
@@ -232,7 +232,7 @@ ${ctaBand({ title: "Can't find what you need?", text: 'Tell us what you are look
     const trail = trailFor(s.name, path);
     const related = L.relatedCat ? products.categories.find((c) => c.id === L.relatedCat) : null;
     const media = s.image
-      ? img({ base: s.image, sizes: s.image.includes('cctv') ? [640, 1200] : [480, 960], w: s.image.includes('cctv') ? 1000 : 750, h: s.image.includes('cctv') ? 750 : 1000, alt: s.imageAlt, sizesAttr: '(min-width: 900px) 45vw, 100vw', lazy: false })
+      ? img({ base: s.image, sizes: s.image.includes('cctv') ? [640, 1200] : [480, 960], w: s.image.includes('cctv') ? 1000 : s.imageExt === 'svg' ? 960 : 750, h: s.image.includes('cctv') ? 750 : s.imageExt === 'svg' ? 720 : 1000, alt: s.imageAlt, ext: s.imageExt || 'webp', sizesAttr: '(min-width: 900px) 45vw, 100vw', lazy: false })
       : iconTile(s.icon, s.name);
     const body = `${pageHero({ eyebrow: L.eyebrow, title: esc(L.h1), lead: esc(L.lead), trail, media: `<div class="feature-media${s.image ? ' has-photo' : ''}">${media}</div>`, actions: `${btn(L.primary, consultUrl(s.formService), 'primary')}${btn('Request a Quote', consultUrl(s.formService, 'quote'), 'outline')}${btnIcon('WhatsApp', wa(`Hello Cyber_Techx Engineering, I would like to ask about ${s.name}.`), 'wa', 'whatsapp', WA_ATTR)}` })}
 ${section(`${sectionHead({ eyebrow: 'Who it is for', title: 'Built for your space', id: 'who-h' })}${chips(L.audiences)}`, { cls: 'section-tight', labelledby: 'who-h' })}
@@ -245,7 +245,7 @@ ${ctaBand({ title: L.primary + '?', text: 'Send us your details. We review each 
     add({
       path, title: L.title, description: L.desc, body,
       schema: [crumbsLd(trail), { '@context': 'https://schema.org', '@type': 'Service', name: s.name, description: L.desc, provider: { '@type': 'LocalBusiness', name: site.name, telephone: site.contact.phoneTel } }],
-      ogImage: s.image ? `/assets/img/${s.image}-${s.image.includes('cctv') ? 1200 : 960}.webp` : undefined,
+      ogImage: s.image && s.imageExt !== 'svg' ? `/assets/img/${s.image}-${s.image.includes('cctv') ? 1200 : 960}.webp` : undefined,
     });
   }
 

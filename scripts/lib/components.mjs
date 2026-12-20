@@ -8,9 +8,9 @@ export const abs = (p) => (ctx.siteUrl ? ctx.siteUrl + p : p);
 export const asset = (p) => (ctx.assetV[p] ? `${p}?v=${ctx.assetV[p]}` : p);
 
 /* ---------- small building blocks ---------- */
-export function img({ base, sizes = [480, 960], w, h, alt = '', sizesAttr = '(min-width: 900px) 50vw, 100vw', lazy = true, cls = '' }) {
+export function img({ base, sizes = [480, 960], w, h, alt = '', sizesAttr = '(min-width: 900px) 50vw, 100vw', lazy = true, cls = '', ext = 'webp' }) {
   const [s, l] = sizes;
-  return `<img class="${cls}" src="/assets/img/${base}-${l}.webp" srcset="/assets/img/${base}-${s}.webp ${s}w, /assets/img/${base}-${l}.webp ${l}w" sizes="${sizesAttr}" width="${w}" height="${h}" alt="${esc(alt)}" ${lazy ? 'loading="lazy" decoding="async"' : 'fetchpriority="high" decoding="async"'}>`;
+  return `<img class="${cls}" src="/assets/img/${base}-${l}.${ext}" srcset="/assets/img/${base}-${s}.${ext} ${s}w, /assets/img/${base}-${l}.${ext} ${l}w" sizes="${sizesAttr}" width="${w}" height="${h}" alt="${esc(alt)}" ${lazy ? 'loading="lazy" decoding="async"' : 'fetchpriority="high" decoding="async"'}>`;
 }
 
 export const btn = (label, href, variant = 'primary', extra = '') =>
@@ -72,7 +72,7 @@ export function productCard(p, catName) {
     : `<span class="price price-ask">Price on request</span>`;
   const askMsg = `Hello Cyber_Techx Engineering, please tell me the price and availability of: ${p.name}.`;
   const media = p.image
-    ? img({ base: p.image, sizes: [480, 960], w: 540, h: 830, alt: p.imageAlt || p.name, sizesAttr: '(min-width: 900px) 25vw, 90vw', cls: 'product-photo' })
+    ? img({ base: p.image, sizes: [480, 960], w: p.imageExt === 'svg' ? 960 : 540, h: p.imageExt === 'svg' ? 600 : 830, alt: p.imageAlt || p.name, sizesAttr: '(min-width: 900px) 25vw, 90vw', cls: 'product-photo', ext: p.imageExt || 'webp' })
     : iconTile(p.icon, p.name);
   const quote = `/consultation/?type=quote&service=Product+Purchase&product=${enc(p.name)}`;
   const actions = p.price
