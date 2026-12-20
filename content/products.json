@@ -58,7 +58,8 @@
           "availability": "Confirm on enquiry",
           "price": null,
           "image": "product-solar-ptz",
-          "imageAlt": "Dual-lens 4G solar PTZ camera with solar panel and retail box"
+          "imageExt": "svg",
+          "imageAlt": "Example dual-lens solar PTZ camera with solar panel"
         },
         {
           "id": "ai-cameras",
