@@ -192,7 +192,7 @@ ${a.enabled ? `<button class="fab fab-chat" type="button" data-assistant-open ar
 </div>`;
 }
 
-export function layout({ path, title, description, body, schema = [], ogImage, ogAlt, noindex = false }) {
+export function layout({ path, title, description, body, schema = [], ogImage, ogAlt, noindex = false, scripts = [] }) {
   return `${head({ title, description, path, ogImage, ogAlt, noindex, schema })}
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -204,7 +204,7 @@ ${footer()}
 ${floating()}
 <script type="application/json" id="site-config">${safeJson(ctx.publicConfig)}</script>
 <script src="${asset('/assets/js/main.js')}" defer></script>
-<script src="${asset('/assets/js/fx.js')}" defer></script>
+<script src="${asset('/assets/js/fx.js')}" defer></script>${scripts.map((s) => `\n<script src="${asset(s)}" defer></script>`).join('')}
 </body>
 </html>
 `;
