@@ -1,12 +1,9 @@
-/* Cyber_Techx AI Tech Assistant — Phase 1.
- * A controlled knowledge-base assistant: expert-written troubleshooting guides with
- * keyword/intent matching. It runs entirely in the browser: no external requests,
- * no API key, nothing you type is sent anywhere. It does not learn from the web by
- * itself and no assistant is 100% accurate — steps are general guidance, and the
- * escalation path is a Cyber_Techx Remote Support session.
- * Phase 2 (later): a real LLM API, grounded on this knowledge base, with the key
- * kept in server environment variables and rate limiting. Never collect passwords,
- * PINs, OTPs, bank details or remote access codes here. */
+/* Cyber_Techx AI Tech Assistant.
+ * Phase 2: a real AI (Claude) answers any IT question through the server endpoint /api/assistant,
+ * which holds the API key privately and is grounded on the expert guides below. If the AI is not
+ * switched on, is busy, or the network fails, the page falls back to these built-in guides, which
+ * work entirely in the browser (keyword matching, nothing sent anywhere).
+ * Never collect passwords, PINs, OTPs, bank details or remote access codes here. */
 (() => {
   'use strict';
 
@@ -320,20 +317,109 @@
     out.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  function ask(query) {
-    const q = String(query || '').trim();
-    if (!q) { input.focus(); return; }
+  /* ---------- AI mode: real conversation through /api/assistant, built-in guides as fallback ---------- */
+  const convo = [];            // {role, content}, kept in memory only for this page view
+  let aiOff = false;           // set when the server says the AI is not switched on
+  let busy = false;
+  const submitBtn = form.querySelector('button[type="submit"]');
+
+  // Turn the model's plain text (numbered lists, "-" bullets, **bold**) into safe DOM nodes. Never uses innerHTML.
+  function inline(parent, text) {
+    text.split(/(\*\*[^*]+\*\*)/g).forEach((part) => {
+      if (/^\*\*[^*]+\*\*$/.test(part)) parent.appendChild(el('strong', null, part.slice(2, -2)));
+      else if (part) parent.appendChild(document.createTextNode(part));
+    });
+  }
+  function format(text) {
+    const frag = document.createDocumentFragment();
+    let listEl = null, listType = null;
+    const flush = () => { listEl = null; listType = null; };
+    String(text).replace(/\r/g, '').split('\n').forEach((line) => {
+      const t = line.trim();
+      if (!t) { flush(); return; }
+      const ol = t.match(/^\d+[.)]\s+(.*)$/), ul = t.match(/^[-*•]\s+(.*)$/);
+      if (ol || ul) {
+        const type = ol ? 'ol' : 'ul';
+        if (!listEl || listType !== type) { listEl = el(type, type === 'ol' ? 'mini-steps ta-steps' : 'ticks'); listType = type; frag.appendChild(listEl); }
+        const li = el('li'); inline(li, (ol || ul)[1]); listEl.appendChild(li);
+      } else { flush(); const p = el('p'); inline(p, t.replace(/^#+\s*/, '')); frag.appendChild(p); }
+    });
+    return frag;
+  }
+
+  function threadEl() {
+    let th = out.querySelector('.ta-thread');
+    if (!th) { out.replaceChildren(); th = el('div', 'ta-thread'); out.appendChild(th); }
+    return th;
+  }
+  function bubble(role, content) {
+    const b = el('div', role === 'user' ? 'ta-msg ta-msg-user' : 'ta-msg ta-msg-ai card');
+    if (role === 'user') b.textContent = content;
+    else {
+      b.appendChild(el('p', 'ta-ai-label', 'AI Tech Assistant · AI-generated, may contain mistakes'));
+      if (typeof content === 'string') b.appendChild(format(content)); else b.appendChild(content);
+    }
+    return b;
+  }
+  function endOfThread() {
+    const th = threadEl();
+    th.querySelectorAll('.ta-escalate, .ta-newq').forEach((n) => n.remove());
+    th.appendChild(escalation(null, (convo.filter((m) => m.role === 'user').pop() || {}).content));
+    const nq = el('p', 'ta-newq');
+    const btn = el('button', 'chip-btn', 'Start a new question'); btn.type = 'button';
+    btn.addEventListener('click', () => { convo.length = 0; out.replaceChildren(); input.value = ''; input.focus(); });
+    nq.appendChild(btn); th.appendChild(nq);
+  }
+
+  async function askAI(q) {
+    const th = threadEl();
+    th.appendChild(bubble('user', q));
+    const wait = el('div', 'ta-msg ta-msg-ai card ta-thinking', 'Thinking…'); wait.setAttribute('role', 'status');
+    th.appendChild(wait);
+    wait.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    convo.push({ role: 'user', content: q });
+    busy = true; if (submitBtn) submitBtn.disabled = true;
+    try {
+      const r = await fetch('/api/assistant', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages: convo.slice(-10) }) });
+      let data = null; try { data = await r.json(); } catch { data = null; }
+      if (!r.ok || !data || !data.ok) { const e = new Error('ai'); e.code = data && data.code; throw e; }
+      convo.push({ role: 'assistant', content: data.reply });
+      wait.replaceWith(bubble('assistant', data.reply));
+      endOfThread();
+      return true;
+    } catch (e) {
+      convo.pop();
+      wait.remove();
+      if (e && e.code === 'not_configured') aiOff = true;
+      return false;
+    } finally { busy = false; if (submitBtn) submitBtn.disabled = false; }
+  }
+
+  function askGuides(q, note) {
     const { best, related } = match(q);
     if (best) renderAnswer(best, related, q); else renderNoMatch(q);
+    if (note) { const n = el('p', 'muted ta-fallback-note', note); out.insertBefore(n, out.firstChild); }
+  }
+
+  async function ask(query) {
+    const q = String(query || '').trim().slice(0, 500);
+    if (!q) { input.focus(); return; }
+    if (busy) return;
     try {
       const url = new URL(location.href);
       url.searchParams.set('q', q.slice(0, 160));
       history.replaceState(null, '', url);
     } catch { /* non-fatal */ }
+    if (!aiOff) {
+      const ok = await askAI(q);
+      if (ok) { input.value = ''; return; }
+    }
+    convo.length = 0;
+    askGuides(q, aiOff ? '' : 'The AI assistant is busy right now, so here is the closest built-in guide.');
   }
 
   form.addEventListener('submit', (e) => { e.preventDefault(); ask(input.value); });
 
   const initial = new URLSearchParams(location.search).get('q');
-  if (initial) { input.value = initial.slice(0, 160); ask(initial); }
+  if (initial) { input.value = initial.slice(0, 500); ask(initial); }
 })();
