@@ -179,6 +179,12 @@
     const submitBtn = $('button[type=submit]', form);
     form.elements.loadedAt.value = String(Date.now());
     const date = form.elements.preferredDate; if (date) { const d = new Date(); date.min = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+    if (type === 'remote-support') {
+      const issue = new URLSearchParams(location.search).get('issue');
+      if (issue && form.elements.description && !form.elements.description.value) {
+        form.elements.description.value = `I tried the AI Tech Assistant guide for: ${issue.slice(0, 120)}. It is still not fixed. Details: `;
+      }
+    }
     if (type === 'consultation') {
       const p = new URLSearchParams(location.search);
       const sv = p.get('service'); if (sv) { const o = Array.from(form.elements.service.options).find((x) => x.value.toLowerCase() === sv.toLowerCase()); if (o) form.elements.service.value = o.value; }

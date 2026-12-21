@@ -112,6 +112,9 @@ ${section(`${sectionHead({ eyebrow: 'Services', title: 'Everything technology, i
 ${section(`<div class="intro-grid"><div>${sectionHead({ eyebrow: 'Remote Support', title: 'Computer problem? We can fix it remotely.', id: 'remote-h' })}<p class="lead">Open a support ticket, agree the fee on WhatsApp, then watch while we connect securely to your laptop, computer, server or MikroTik router and fix the issue with you — from anywhere. Sessions from ₦5,000.</p><div class="btn-row">${btn('Book Remote Support', '/remote-support/', 'primary')}${btn('How it works', '/remote-support/#remote-how-h', 'outline')}</div></div>
 <blockquote class="value-prop reveal"><p>Slow PC, software trouble, Wi-Fi or MikroTik issues: no need to carry your device across town first. You only share a one-time code at the agreed session time, and you can end the session anytime.</p></blockquote></div>`, { cls: 'section-alt', labelledby: 'remote-h' })}
 
+${section(`<div class="intro-grid"><div>${sectionHead({ eyebrow: 'AI Tech Assistant', title: 'Have a tech problem? Ask our AI Tech Assistant.', id: 'ta-h' })}<p class="lead">Instant step-by-step guidance for common tech problems — slow internet, CCTV offline, MikroTik trouble, slow laptops and more. Free, no sign-up, and if the steps do not fix it, book Remote Support from ₦5,000.</p><div class="btn-row">${btn('Ask the AI Tech Assistant', '/tech-assistant/', 'primary')}${btn('Book Remote Support', '/remote-support/', 'outline')}</div></div>
+<blockquote class="value-prop reveal"><p>Try asking:</p><ul class="ta-home-qs">${['How can I fix slow internet?', 'My CCTV camera is offline', 'MikroTik hotspot login not working', 'My laptop is very slow'].map((q) => `<li><a class="text-link" href="/tech-assistant/?q=${enc(q)}">${esc(q)} ${icon('arrow')}</a></li>`).join('')}</ul></blockquote></div>`, { labelledby: 'ta-h' })}
+
 ${section(`${sectionHead({ eyebrow: 'Products', title: 'Featured products', lead: 'A small selection. Product images are examples; exact models, prices and availability are confirmed when you ask.', id: 'featured-h' })}<div class="grid cols-3">${featured.map(pcard).join('')}</div><p class="center-link">${btn('Explore the full catalogue', '/products/', 'outline')}</p>`, { cls: 'section-alt', labelledby: 'featured-h' })}
 
 ${section(`${sectionHead({ eyebrow: 'Solutions', title: 'Security, smart living, networking, gaming and training', id: 'solutions-h' })}<div class="feature-rows">${solutionRows}</div>`, { labelledby: 'solutions-h' })}
@@ -315,8 +318,50 @@ ${sectionHead({ eyebrow: 'Open a ticket', title: 'Book your remote session', lea
 <div class="card"><h2 class="h3">Prefer to talk now?</h2><div class="stack">${btnIcon('Call ' + esc(site.contact.phoneDisplay), 'tel:' + site.contact.phoneTel, 'outline', 'phone')}${btnIcon('WhatsApp us', wa('Hello Cyber_Techx Engineering, I need remote IT support.'), 'wa', 'whatsapp', WA_ATTR)}</div></div></aside></div>
 </div></section>
 ${section(`${sectionHead({ eyebrow: 'FAQ', title: 'Remote support questions', center: true, id: 'remote-faq-h' })}${faqList(remoteFaqs)}`, { labelledby: 'remote-faq-h' })}
-${ctaBand({ title: 'Still stuck?', text: 'Open a ticket and let a Cyber_Techx engineer look at it with you, wherever you are.', actions: `${btn('Open a support ticket', '#ticket', 'primary')}${btnIcon('WhatsApp us', wa('Hello Cyber_Techx Engineering, I need remote IT support.'), 'wa', 'whatsapp', WA_ATTR)}` })}`,
+${ctaBand({ title: 'Still stuck?', text: 'Open a ticket and let a Cyber_Techx engineer look at it with you, wherever you are. Or try the free AI Tech Assistant first for instant step-by-step guidance.', actions: `${btn('Open a support ticket', '#ticket', 'primary')}${btn('Ask the AI Tech Assistant', '/tech-assistant/', 'outline')}${btnIcon('WhatsApp us', wa('Hello Cyber_Techx Engineering, I need remote IT support.'), 'wa', 'whatsapp', WA_ATTR)}` })}`,
       schema: [crumbsLd(trailFor('Remote Support', '/remote-support/')), { '@context': 'https://schema.org', '@type': 'Service', name: 'Remote IT Support', description: 'Remote computer, network, MikroTik router and server support sessions booked online.', provider: { '@type': 'LocalBusiness', name: site.name, telephone: site.contact.phoneTel } }],
+    });
+  }
+
+  /* AI TECH ASSISTANT */
+  {
+    const popular = [
+      ['Slow internet', 'How can I fix slow internet?'], ['No internet at all', 'No internet at all'],
+      ['Wi-Fi dead zones', 'Wi-Fi weak in my bedroom'], ['MikroTik no internet', 'MikroTik connected but no internet'],
+      ['MikroTik hotspot problems', 'MikroTik hotspot login not working'], ['Slow laptop', 'My laptop is very slow'],
+      ['PC won’t turn on', 'My PC won’t turn on'], ['Blue screen errors', 'Blue screen stop code'],
+      ['Virus and pop-ups', 'Virus pop-ups everywhere'], ['Printer offline', 'Printer says offline'],
+      ['CCTV camera offline', 'My CCTV camera is offline'], ['CCTV phone viewing', 'CCTV phone viewing not working'],
+      ['Forgotten Wi-Fi password', 'I forgot my Wi-Fi password'], ['Scam message', 'Someone is asking for my OTP'],
+      ['Smart lock problems', 'Smart lock beeping battery'], ['Gaming PC low FPS', 'Gaming PC overheating low FPS'],
+    ];
+    const taFaqs = [
+      { q: 'Is the AI Tech Assistant free?', a: 'Yes. Asking questions and following the step-by-step guides is free, with no sign-up. You only pay if you book a Remote Support session with an engineer.' },
+      { q: 'How accurate are the answers?', a: 'The guides are written from real Cyber_Techx troubleshooting experience and cover the most common causes first. No assistant is 100% accurate, so treat steps as general guidance: back up important files, stop if anything looks different on your device, and book Remote Support if you are unsure.' },
+      { q: 'Does it collect my data or passwords?', a: 'No. The assistant runs in your browser and nothing you type is sent to us. Never enter passwords, PINs, OTPs, bank details or remote access codes here or anywhere else — Cyber_Techx will never ask for them.' },
+      { q: 'What if the steps do not fix it?', a: 'Book a Remote Support session from ₦5,000. An engineer connects securely with your permission, you watch everything, and the final fee is confirmed on WhatsApp before the session starts.' },
+    ];
+    add({
+      path: '/tech-assistant/', title: 'AI Tech Assistant — Instant Tech Problem Fixes',
+      description: 'Ask the Cyber_Techx AI Tech Assistant for instant step-by-step guidance on slow internet, Wi-Fi, MikroTik, CCTV, slow laptops, printers and more. Free, with Remote Support from ₦5,000 if you need an engineer.',
+      scripts: ['/assets/js/tech-assistant.js'],
+      body: `${pageHero({ eyebrow: 'AI Tech Assistant', title: 'Ask Cyber_Techx AI Tech Assistant', lead: 'Instant step-by-step guidance for common tech problems. Describe the issue, follow the steps, and if it is still not fixed, book a Remote Support session from ₦5,000.', trail: trailFor('AI Tech Assistant', '/tech-assistant/'), actions: `${btn('Book Remote Support', '/remote-support/', 'outline')}${btnIcon('WhatsApp us', wa('Hello Cyber_Techx Engineering, I need help with a tech problem.'), 'wa', 'whatsapp', WA_ATTR)}` })}
+<section class="section" aria-labelledby="ta-ask-h"><div class="container narrow" data-tech-assistant>
+${sectionHead({ eyebrow: 'Ask a question', title: 'What is the problem?', lead: 'Type it the way you would say it — for example “wifi is slow” or “my cctv is offline”.', id: 'ta-ask-h' })}
+<form class="ta-form card" data-ta-form>
+<div class="field"><label for="ta-q">Your tech problem</label><input id="ta-q" data-ta-input type="search" maxlength="160" autocomplete="off" placeholder="e.g. How can I fix slow internet?" aria-describedby="ta-hint"><p class="hint" id="ta-hint">Free and instant. Nothing you type is sent anywhere. Never enter passwords, PINs, OTPs or bank details.</p></div>
+<div class="btn-row"><button class="btn btn-primary" type="submit">Get step-by-step fix</button></div>
+<div class="ta-chips" data-ta-chips aria-label="Suggested questions"></div>
+</form>
+<div data-ta-answer aria-live="polite"></div>
+<noscript><div class="notice card spaced"><div><h3>This assistant needs JavaScript</h3><p>Please enable JavaScript, or message us on <a href="${esc(wa('Hello Cyber_Techx Engineering, I need help with a tech problem.'))}" target="_blank" rel="noopener noreferrer">WhatsApp</a> and we will help directly.</p></div></div></noscript>
+</div></section>
+${section(`${sectionHead({ eyebrow: 'Popular guides', title: 'Problems people ask about most', id: 'ta-pop-h' })}<div class="grid cols-3">${popular.map(([label, q]) => `<article class="card reveal"><h3>${esc(label)}</h3><p><a class="text-link" href="/tech-assistant/?q=${enc(q)}">Get the fix ${icon('arrow')}</a></p></article>`).join('')}</div>`, { cls: 'section-alt', labelledby: 'ta-pop-h' })}
+${section(`<div class="two-col"><div><h2>How it works</h2>${ticks(['Ask in plain language — no technical terms needed', 'Get likely causes plus safe step-by-step fixes, with difficulty and time', 'Tell us if it worked, or book an engineer in one tap', 'Guides cover internet, Wi-Fi, MikroTik, CCTV, PCs, printers, smart locks and security'])}</div>
+<div><h2>Honest guidance</h2>${ticks(['Written from real troubleshooting experience, common causes first', 'No assistant is 100% accurate — back up files and stop if unsure', 'Safety warnings where power, batteries or data are at risk', 'Never asks for passwords, PINs, OTPs or bank details'])}</div></div>`, { labelledby: 'ta-pop-h' })}
+${section(`${sectionHead({ eyebrow: 'FAQ', title: 'AI Tech Assistant questions', center: true, id: 'ta-faq-h' })}${faqList(taFaqs)}`, { cls: 'section-alt', labelledby: 'ta-faq-h' })}
+${ctaBand({ title: 'Still stuck after the steps?', text: 'Book a Remote Support session from ₦5,000 and watch a Cyber_Techx engineer fix it with you, wherever you are.', actions: `${btn('Book Remote Support', '/remote-support/#ticket', 'primary')}${btnIcon('WhatsApp us', wa('Hello Cyber_Techx Engineering, I need help with a tech problem.'), 'wa', 'whatsapp', WA_ATTR)}` })}`,
+      schema: [crumbsLd(trailFor('AI Tech Assistant', '/tech-assistant/'))],
     });
   }
 

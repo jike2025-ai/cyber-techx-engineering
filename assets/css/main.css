@@ -439,3 +439,19 @@ body.assistant-open .floating { display: none; }
 .timeline li::before { content: ""; position: absolute; left: -7px; top: 18px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--cyan); box-shadow: 0 0 10px rgba(0,255,255,.6); }
 .tl-when { display: block; font: 600 .78rem var(--font-head); letter-spacing: .08em; text-transform: uppercase; color: var(--purple-soft); margin-bottom: 2px; }
 .timeline h3 { margin: 0; } .timeline p { margin: 0; color: var(--muted); }
+
+/* ---------- AI Tech Assistant ---------- */
+.ta-form { display: grid; gap: 14px; }
+.ta-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ta-answer { margin-top: 24px; display: grid; gap: 12px; border-color: rgba(0,191,255,.35); }
+.ta-answer h2 { margin-bottom: 0; }
+.ta-answer h3 { margin: 10px 0 0; }
+.ta-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.ta-causes { display: grid; gap: 6px; color: var(--muted); }
+.ta-steps { font-size: 1rem; color: var(--text); gap: 10px; }
+.ta-warning { margin-top: 6px; }
+.ta-feedback { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 8px; font-weight: 600; }
+.ta-escalate { margin-top: 10px; padding-top: 16px; border-top: 1px solid var(--line); display: grid; gap: 8px; }
+.ta-escalate h3 { margin: 0; }
+.ta-related { margin-top: 24px; display: grid; gap: 10px; }
+.ta-home-qs { display: grid; gap: 8px; margin-top: 8px; }

@@ -53,6 +53,7 @@
     "welcome": "Hello and welcome to Cyber_Techx Engineering. How can we help upgrade your technology today?",
     "notice": "This is a guided enquiry helper, not a live AI. Your answers go to the Cyber_Techx team, who reply personally. Please never share passwords, PINs, OTPs, card or bank details here.",
     "options": [
+      { "id": "fix", "label": "Fix a tech problem", "href": "/tech-assistant/" },
       { "id": "cctv", "label": "CCTV & Security", "kind": "service", "service": "CCTV & Security" },
       { "id": "network", "label": "Networking & Wi-Fi", "kind": "service", "service": "Networking & Wi-Fi" },
       { "id": "smart", "label": "Smart Automation & IoT", "kind": "service", "service": "Smart Automation" },
@@ -78,6 +79,7 @@
       { "label": "Gaming & Gadgets", "href": "/gaming-gadgets/" },
       { "label": "IT & AI Training", "href": "/it-ai-training/" },
       { "label": "Remote Support", "href": "/remote-support/" },
+      { "label": "AI Tech Assistant", "href": "/tech-assistant/" },
       { "label": "All services", "href": "/services/" }
     ],
     "primary": [
@@ -101,6 +103,7 @@
       { "label": "Blog", "href": "/blog/" },
       { "label": "FAQ", "href": "/faq/" },
       { "label": "Remote Support", "href": "/remote-support/" },
+      { "label": "AI Tech Assistant", "href": "/tech-assistant/" },
       { "label": "Contact", "href": "/contact/" }
     ],
     "legal": [
